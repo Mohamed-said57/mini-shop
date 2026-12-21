@@ -1,18 +1,17 @@
-<!-- /// filename: pages/add-product.html -->
 <!DOCTYPE html>
-<html lang="ar" data-bs-theme="light">
+<html lang="en" dir="ltr" data-bs-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Mini Shop — Add Product</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Shop | Add product</title>
+  <meta name="description" content="Add a new product to the Mini Shop store.">
   <link rel="icon" type="image/png" href="icon.png">
-  
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
 <body>
-<!-- Navbar -->
+
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
   <div class="container">
     <a class="navbar-brand fw-bold text-uppercase" href="home.html">
@@ -22,75 +21,148 @@
       aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-
     <div class="collapse navbar-collapse" id="mainNavbar">
       <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-        <li class="nav-item"><a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i> Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="products.html"><i class="fas fa-box-open me-1"></i> Products</a></li>
-        <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fas fa-shopping-cart me-1"></i> Cart <span id="cartCountBadge" class="badge bg-danger ms-1">0</span></a></li>
-        <li class="nav-item"><a class="nav-link active" href="add-product.html"><i class="fas fa-plus-circle me-1"></i> Add Product</a></li>
-        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i> About</a></li>
-        <li class="nav-item d-flex align-items-center ms-3">
-          <button id="themeToggle" class="btn btn-sm btn-outline-secondary me-2" title="Toggle theme"><i class="bi bi-moon-stars"></i></button>
-          <a class="nav-link text-danger fw-semibold" href="#" id="logoutLink"><i class="fas fa-sign-out-alt me-1"></i> Logout</a>
+        <li class="nav-item"><a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html"><i class="fas fa-box-open me-1"></i>Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fas fa-shopping-cart me-1"></i>Cart
+            <span id="cartCountBadge" class="badge bg-danger ms-1 d-none">0</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="add-product.html"><i class="fas fa-plus-circle me-1"></i>Add Product</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i>About</a></li>
+        <li class="nav-item d-flex align-items-center ms-lg-3 mt-2 mt-lg-0">
+          <button id="themeToggle" class="btn btn-sm btn-outline-light me-2" type="button" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+          </button>
+          <a class="nav-link text-danger fw-semibold" href="#" id="logoutLink"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
         </li>
       </ul>
     </div>
   </div>
 </nav>
 
-<!-- Add Product Form -->
-<section class="container my-5">
-  <div class="card shadow-sm p-4" style="max-width:600px; margin:auto;">
-    <h3 class="mb-4 text-center">Add New Product</h3>
+<main class="container my-5">
+  <div class="card shadow-sm p-4 add-product-card">
+    <h1 class="h4 mb-4 text-center">Add new product</h1>
     <form id="addProductForm" novalidate>
       <div class="mb-3">
-        <label for="productName" class="form-label">Product Name</label>
-        <input id="productName" type="text" class="form-control" placeholder="Enter product name" required>
+        <label for="productName" class="form-label">Product name</label>
+        <input id="productName" type="text" class="form-control" placeholder="For example: Wireless headphones" required>
+        <div class="invalid-feedback">Please enter the product name.</div>
       </div>
       <div class="mb-3">
-        <label for="productPrice" class="form-label">Price</label>
-        <input id="productPrice" type="number" class="form-control" placeholder="Enter price" required>
+        <label for="productPrice" class="form-label">Price (EGP)</label>
+        <input id="productPrice" type="number" class="form-control" min="1" step="1" placeholder="For example: 750" required>
+        <div class="invalid-feedback">Please enter a price greater than zero.</div>
       </div>
       <div class="mb-3">
         <label for="productImage" class="form-label">Image URL</label>
         <input id="productImage" type="url" class="form-control" placeholder="https://example.com/image.jpg" required>
+        <div class="invalid-feedback">Please enter a full image URL.</div>
       </div>
-      <button class="btn btn-primary w-100" type="submit">Add Product</button>
+      <div class="mb-3">
+        <label for="productDescription" class="form-label">Short description (optional)</label>
+        <textarea id="productDescription" class="form-control" rows="3" placeholder="One or two lines about the product"></textarea>
+      </div>
+      <button class="btn btn-primary w-100" type="submit">
+        <i class="fas fa-plus-circle me-1"></i>Add product
+      </button>
     </form>
   </div>
-</section>
+</main>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="js/auth.js"></script>
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
-<script src="js/products.js"></script>
-<script>
-  Auth.requireAuth();
+<footer class="site-footer bg-dark text-light pt-5 pb-3">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4 col-md-6">
+        <a class="navbar-brand fw-bold text-uppercase text-light d-inline-block mb-2 fs-5" href="home.html">
+          <i class="fas fa-store me-2"></i>Mini Shop
+        </a>
+        <p class="small">A demo store built with plain HTML, CSS and JavaScript on top of Bootstrap. Products, cart and
+          session are stored in the browser.</p>
+        <div class="mt-3">
+          <strong class="d-block mb-1 small">Accepted payments</strong>
+          <img src="images/payment_method.png" alt="Accepted payment methods" class="footer-payments">
+        </div>
+      </div>
 
-  document.getElementById("addProductForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("productName").value.trim();
-    const price = Number(document.getElementById("productPrice").value.trim());
-    const image = document.getElementById("productImage").value.trim();
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold mb-3">Pages</h6>
+        <ul class="list-unstyled small">
+          <li><a href="home.html" class="text-decoration-none">Home</a></li>
+          <li><a href="products.html" class="text-decoration-none">Products</a></li>
+          <li><a href="cart.html" class="text-decoration-none">Cart</a></li>
+          <li><a href="add-product.html" class="text-decoration-none">Add Product</a></li>
+          <li><a href="about.html" class="text-decoration-none">About</a></li>
+        </ul>
+      </div>
 
-    if(!name || !price || !image) {
-      Swal.fire("خطأ", "جميع الحقول مطلوبة!", "error");
-      return;
-    }
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold mb-3">Contact</h6>
+        <ul class="list-unstyled small">
+          <li class="mt-1"><i class="fas fa-phone me-2"></i>+20 1060594850</li>
+          <li><i class="fas fa-envelope me-2"></i>mohamedsaidrady57@gmail.com</li>
+          <li class="mt-4">
+            <a href="https://www.facebook.com/share/17JMJCy4yd/" class="me-2" aria-label="Facebook"><i class="fab fa-facebook fa-lg"></i></a>
+            <a href="https://www.linkedin.com/in/mohamed-said57" class="me-2" aria-label="LinkedIn"><i class="fab fa-linkedin fa-lg"></i></a>
+            <a href="https://github.com/Mohamed-said57/mini-shop" class="me-2" aria-label="GitHub"><i class="fab fa-github fa-lg"></i></a>
+            <a href="https://x.com/Mohamed22026704" class="me-2" aria-label="X"><i class="fab fa-twitter fa-lg"></i></a>
+          </li>
+        </ul>
+      </div>
 
-    const newProduct = { id: Date.now(), name, price, image };
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold mb-3">Newsletter</h6>
+        <p class="small mb-2">Get our latest updates and offers. No spam.</p>
+        <form id="footerNewsletter" class="d-flex gap-2">
+          <input id="newsletterEmail" type="email" class="form-control form-control-sm" placeholder="Your email" aria-label="Email address" required>
+          <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
 
-    // add product (to start)
-    Products.addProduct(newProduct, { toStart: true });
+    <hr class="border-secondary mt-4">
 
-    Swal.fire("تم", "تم إضافة المنتج بنجاح!", "success").then(() => {
-      document.getElementById("addProductForm").reset();
-      window.location.href = "products.html";
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+      <div class="mb-2 mb-md-0">&copy; <span id="siteYearFooter"></span> Mini Shop. All rights reserved.</div>
+      <a href="#" id="backToTop" class="text-decoration-none">Back to top <i class="fas fa-arrow-up ms-1"></i></a>
+    </div>
+  </div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    Auth.requireAuth();
+
+    const addProductForm = document.getElementById('addProductForm');
+
+    addProductForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!addProductForm.checkValidity()) {
+        addProductForm.classList.add('was-validated');
+        Swal.fire('Missing details', 'Please fill in the required fields.', 'error');
+        return;
+      }
+
+      const product = {
+        id: Date.now(),
+        name: document.getElementById('productName').value.trim(),
+        price: Number(document.getElementById('productPrice').value),
+        image: document.getElementById('productImage').value.trim(),
+        description: document.getElementById('productDescription').value.trim()
+      };
+
+      Products.addProduct(product, { toStart: true });
+
+      Swal.fire('Added', 'The product was added to the store.', 'success').then(() => {
+        window.location.href = 'products.html';
+      });
     });
-  });
-</script>
+  </script>
 </body>
 </html>
